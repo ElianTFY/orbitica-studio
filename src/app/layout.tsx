@@ -1,0 +1,131 @@
+import type { Metadata } from "next";
+import { Space_Grotesk, Inter } from "next/font/google";
+import "./globals.css";
+import { siteConfig } from "@/config/site";
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-space-grotesk",
+  display: "swap",
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.url),
+  title: {
+    default: "Orbítica Studio | Desarrollo Web, Automatización y Software",
+    template: "%s | Orbítica Studio",
+  },
+  description:
+    "Orbítica Studio desarrolla páginas web, automatizaciones, inteligencia artificial y software para negocios en Costa Rica.",
+  keywords: [
+    "Desarrollo Web Costa Rica",
+    "Automatización de Procesos",
+    "Inteligencia Artificial para Negocios",
+    "Software a Medida Costa Rica",
+    "E-commerce Costa Rica",
+    "Orbítica Studio",
+    "Orbítica POS",
+    "Orbítica Loyalty",
+    "Sistemas SaaS",
+  ],
+  authors: [{ name: "Orbítica Studio" }],
+  creator: "Orbítica Studio",
+  publisher: "Orbítica Studio",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+  openGraph: {
+    type: "website",
+    locale: "es_CR",
+    url: siteConfig.url,
+    title: "Orbítica Studio | Desarrollo Web, Automatización y Software",
+    description:
+      "Orbítica Studio desarrolla páginas web, automatizaciones, inteligencia artificial y software para negocios en Costa Rica.",
+    siteName: siteConfig.name,
+    images: [
+      {
+        url: siteConfig.ogImage,
+        width: 1200,
+        height: 630,
+        alt: "Orbítica Studio - Tecnología que impulsa negocios",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Orbítica Studio | Desarrollo Web, Automatización y Software",
+    description:
+      "Orbítica Studio desarrolla páginas web, automatizaciones, inteligencia artificial y software para negocios en Costa Rica.",
+    images: [siteConfig.ogImage],
+  },
+  icons: {
+    icon: "/icon.svg",
+    shortcut: "/icon.svg",
+    apple: "/apple-touch-icon.png",
+  },
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "Orbítica Studio",
+    url: siteConfig.url,
+    logo: `${siteConfig.url}/icon.svg`,
+    description: siteConfig.extendedDescription,
+    foundingDate: "2026",
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "San José",
+      addressCountry: "CR",
+    },
+    sameAs: [
+      siteConfig.links.instagram,
+      siteConfig.links.linkedin,
+      siteConfig.links.github,
+    ],
+    knowsAbout: [
+      "Web Development",
+      "Process Automation",
+      "Artificial Intelligence",
+      "Custom Software Development",
+      "POS Systems",
+      "Customer Loyalty Platforms",
+    ],
+  };
+
+  return (
+    <html
+      lang="es"
+      className={`${spaceGrotesk.variable} ${inter.variable} scroll-smooth dark`}
+    >
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+      </head>
+      <body className="bg-[#0A0A0A] text-[#E5E6EA] font-sans antialiased selection:bg-[#0EA5FF]/20 selection:text-white">
+        {children}
+      </body>
+    </html>
+  );
+}
