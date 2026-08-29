@@ -35,7 +35,7 @@ export const siteConfig = {
   links: {
     instagram: "https://instagram.com/orbiticastudio",
     linkedin: "https://linkedin.com/company/orbitica-studio",
-    github: "https://github.com/orbitica-studio",
+    github: "https://github.com/ElianTFY/orbitica-studio",
   },
 
   navItems: [
