@@ -14,11 +14,11 @@ export const siteConfig = {
   // Configuration variables for contact channels
   // Replace these placeholders with real operational credentials when deploying
   contact: {
-    email: "contacto@orbiticastudio.com", // Configurable email
-    phoneDisplay: "+506 0000-0000", // Visual placeholder display
-    phoneRaw: "50600000000", // For tel: links
+    email: "contacto.orbiticastudio@gmail.com",
+    phoneDisplay: "+506 8498-0235",
+    phoneRaw: "50684980235",
     whatsapp: {
-      number: "50600000000", // Configurable WhatsApp phone number with country code (CR: 506)
+      number: "50684980235",
       defaultMessage:
         "Hola Orbítica Studio, me interesa solicitar información sobre una solución digital para mi negocio.",
       getUrl: (customMsg?: string) => {
@@ -26,7 +26,7 @@ export const siteConfig = {
           customMsg ||
             "Hola Orbítica Studio, me interesa solicitar una cotización para un proyecto."
         );
-        return `https://wa.me/50600000000?text=${msg}`;
+        return `https://wa.me/50684980235?text=${msg}`;
       },
     },
     location: "San José, Costa Rica",

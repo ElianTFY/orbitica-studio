@@ -228,6 +228,23 @@ export function Contact() {
                   </div>
                 </a>
 
+                <a
+                  href={`tel:${siteConfig.contact.phoneRaw}`}
+                  className="flex items-center gap-3.5 p-4 rounded-xl bg-[#1A1B1F]/60 border border-[#CFCFD4]/10 hover:border-[#0EA5FF]/30 transition-all text-xs sm:text-sm text-[#CFCFD4] hover:text-white"
+                >
+                  <div className="w-8 h-8 rounded-lg bg-[#121316] flex items-center justify-center text-[#0EA5FF]">
+                    <Phone className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <p className="text-[11px] uppercase tracking-wider text-[#8E909A]">
+                      Teléfono / Llamadas
+                    </p>
+                    <p className="font-medium text-[#E5E6EA]">
+                      {siteConfig.contact.phoneDisplay}
+                    </p>
+                  </div>
+                </a>
+
                 <div className="flex items-center gap-3.5 p-4 rounded-xl bg-[#1A1B1F]/60 border border-[#CFCFD4]/10 text-xs sm:text-sm text-[#CFCFD4]">
                   <div className="w-8 h-8 rounded-lg bg-[#121316] flex items-center justify-center text-[#0EA5FF]">
                     <MapPin className="w-4 h-4" />
