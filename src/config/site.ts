@@ -14,7 +14,7 @@ export const siteConfig = {
   // Configuration variables for contact channels
   // Replace these placeholders with real operational credentials when deploying
   contact: {
-    email: "contacto.orbiticastudio@gmail.com",
+    email: "ogongua40@gmail.com",
     phoneDisplay: "+506 8498-0235",
     phoneRaw: "50684980235",
     whatsapp: {
