@@ -10,6 +10,7 @@ export const projectsData: ProjectItem[] = [
       "Plataforma de comercio electrónico desarrollada para una marca de ropa, con catálogo dinámico, gestión de inventario, variantes de tallas, pedidos y panel administrativo.",
     clientSector: "Moda & Indumentaria Urbana",
     statusBadge: "Proyecto Real",
+    liveUrl: "https://whitegrail.com/",
     mockupType: "ecommerce-fashion",
     features: [
       "Gestión integral de productos y colecciones",
@@ -36,6 +37,7 @@ export const projectsData: ProjectItem[] = [
       "Plataforma de venta y gestión de productos para un negocio de delivery, con catálogo interactivo, disponibilidad de inventario y contacto directo con clientes.",
     clientSector: "Comercio & Delivery",
     statusBadge: "Proyecto Real",
+    liveUrl: "https://licorhousecr.com/",
     mockupType: "ecommerce-delivery",
     features: [
       "Catálogo dinámico con búsqueda veloz",

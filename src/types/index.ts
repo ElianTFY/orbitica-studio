@@ -28,6 +28,7 @@ export interface ProjectItem {
   clientSector: string;
   statusBadge?: string;
   isProprietary?: boolean;
+  liveUrl?: string;
   mockupType: 'ecommerce-fashion' | 'ecommerce-delivery' | 'pos-system' | 'loyalty-platform';
   highlights: { label: string; value: string }[];
 }

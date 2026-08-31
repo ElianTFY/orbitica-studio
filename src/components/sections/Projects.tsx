@@ -157,14 +157,28 @@ export function Projects() {
                       ))}
                     </div>
 
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={() => handleQuoteClick(project.title)}
-                      rightIcon={<ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />}
-                    >
-                      Cotizar similar
-                    </Button>
+                    <div className="flex items-center gap-2.5 flex-wrap">
+                      {project.liveUrl && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#0EA5FF] text-white text-xs font-semibold hover:bg-[#0284C7] active:bg-[#0369A1] transition-all shadow-[0_0_15px_rgba(14,165,255,0.35)] cursor-pointer"
+                        >
+                          <span>Ver sitio web</span>
+                          <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                        </a>
+                      )}
+
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => handleQuoteClick(project.title)}
+                        rightIcon={<ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />}
+                      >
+                        Cotizar similar
+                      </Button>
+                    </div>
                   </div>
                 </div>
 
@@ -182,15 +196,30 @@ export function Projects() {
                         <div className="w-2.5 h-2.5 rounded-full bg-red-400" />
                         <div className="w-2.5 h-2.5 rounded-full bg-amber-400" />
                         <div className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
-                        <span className="ml-2 text-xs font-mono text-[var(--text-muted)]">
-                          {project.id === "white-grail" && "whitegrail.store"}
-                          {project.id === "licorhouse-cr" && "licorhousecr.com"}
-                          {project.id === "orbitica-pos" && "pos.orbiticastudio.com"}
-                          {project.id === "orbitica-loyalty" && "loyalty.orbiticastudio.com"}
-                        </span>
+                        {project.liveUrl ? (
+                          <a
+                            href={project.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="ml-2 text-xs font-mono text-[var(--text-secondary)] hover:text-[#0EA5FF] flex items-center gap-1.5 transition-colors group/link"
+                            title={`Abrir ${project.title} en vivo`}
+                          >
+                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                            <span className="font-semibold underline decoration-dotted underline-offset-2">
+                              {project.id === "white-grail" && "whitegrail.com"}
+                              {project.id === "licorhouse-cr" && "licorhousecr.com"}
+                            </span>
+                            <ExternalLink className="w-3 h-3 opacity-60 group-hover/link:opacity-100" />
+                          </a>
+                        ) : (
+                          <span className="ml-2 text-xs font-mono text-[var(--text-muted)]">
+                            {project.id === "orbitica-pos" && "pos.orbiticastudio.com"}
+                            {project.id === "orbitica-loyalty" && "loyalty.orbiticastudio.com"}
+                          </span>
+                        )}
                       </div>
                       <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#0EA5FF]/10 text-[#0284C7] dark:text-[#0EA5FF] border border-[#0EA5FF]/20">
-                        {project.isProprietary ? "PLATAFORMA SAAS" : "PROYECTO REAL"}
+                        {project.isProprietary ? "PLATAFORMA SAAS" : "PROYECTO EN VIVO"}
                       </span>
                     </div>
 
