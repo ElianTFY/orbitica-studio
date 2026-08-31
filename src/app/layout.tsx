@@ -75,6 +75,9 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://orbiticastudio.com",
   },
+  verification: {
+    google: "Phkk95ObIAypNQuiQAnRNBdeg0Hg4gGvBiUJIYzSMLE",
+  },
   icons: {
     icon: "/icon.svg",
     shortcut: "/icon.svg",
