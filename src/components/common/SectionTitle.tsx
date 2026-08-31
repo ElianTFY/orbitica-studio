@@ -11,7 +11,6 @@ interface SectionTitleProps {
   subtitle?: string;
   align?: "left" | "center";
   className?: string;
-  highlightWords?: string[];
 }
 
 export function SectionTitle({
@@ -50,7 +49,7 @@ export function SectionTitle({
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.5, delay: 0.05 }}
-        className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#E5E6EA] font-['Space_Grotesk'] leading-[1.15]"
+        className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[var(--text-primary)] font-['Space_Grotesk'] leading-[1.18]"
       >
         {title}
       </motion.h2>
@@ -61,7 +60,7 @@ export function SectionTitle({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.1 }}
-          className="mt-4 sm:mt-5 text-base sm:text-lg text-[#CFCFD4] leading-relaxed max-w-2xl font-normal"
+          className="mt-4 sm:mt-5 text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed max-w-2xl font-normal"
         >
           {subtitle}
         </motion.p>

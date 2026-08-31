@@ -2,76 +2,111 @@ import { ServiceItem } from "@/types";
 
 export const servicesData: ServiceItem[] = [
   {
-    id: "desarrollo-web",
-    title: "Desarrollo Web",
+    id: "paginas-web",
+    title: "Páginas Web",
     category: "web",
     shortDesc:
-      "Sitios web rápidos, modernos y diseñados para convertir visitantes en clientes.",
+      "Sitios web modernos, rápidos y diseñados para convertir visitantes en clientes reales.",
     fullDesc:
-      "Desarrollamos interfaces web con arquitecturas modernas, carga instantánea y optimización continua para motores de búsqueda y conversión.",
+      "Desarrollamos interfaces web de alto impacto con arquitecturas modernas, carga instantánea, SEO optimizado y experiencia fluida en cualquier dispositivo.",
     features: [
       "Landing pages de alta conversión",
-      "Sitios web corporativos",
-      "Catálogos interactivos",
-      "Tiendas online (E-commerce)",
-      "Paneles administrativos",
+      "Sitios web corporativos e institucionales",
+      "Catálogos digitales interactivos",
+      "Diseño responsive mobile-first",
+      "Optimización de velocidad y SEO",
     ],
     icon: "Globe",
-    badge: "Web & E-commerce",
+    badge: "Web & Presencia",
   },
   {
-    id: "automatizacion",
-    title: "Automatización",
-    category: "automation",
+    id: "tiendas-en-linea",
+    title: "Tiendas en Línea",
+    category: "ecommerce",
     shortDesc:
-      "Automatizamos tareas repetitivas para que tu negocio pueda operar de forma más eficiente.",
+      "Plataformas de comercio electrónico completas para vender productos de forma ágil y segura.",
     fullDesc:
-      "Diseñamos flujos continuos que conectan tus herramientas de trabajo, eliminan errores manuales y multiplican la velocidad operativa.",
+      "Construimos tiendas virtuales con catálogos dinámicos, pasarelas de pago locales e internacionales, gestión de pedidos y control de inventario sincronizado.",
     features: [
-      "Procesamiento automático de datos",
-      "Notificaciones y alertas en tiempo real",
-      "Integraciones directas entre sistemas",
-      "Flujos de trabajo internos",
-      "Bots operativos personalizados",
+      "Catálogo de productos y variantes",
+      "Pasarelas de pago y transferencias",
+      "Control de inventario y stock",
+      "Checkout rápido y optimizado",
+      "Panel de administración de pedidos",
     ],
-    icon: "Cpu",
-    badge: "Eficiencia Operativa",
+    icon: "ShoppingBag",
+    badge: "E-commerce",
   },
   {
-    id: "inteligencia-artificial",
-    title: "Inteligencia Artificial",
-    category: "ai",
+    id: "sistemas-empresariales",
+    title: "Sistemas Empresariales",
+    category: "systems",
     shortDesc:
-      "Integramos herramientas de IA para mejorar atención al cliente, operaciones y productividad.",
+      "Software a la medida para centralizar procesos, datos y la administración de tu negocio.",
     fullDesc:
-      "Aprovechamos modelos de lenguaje y procesamiento inteligente para potenciar el análisis de información y la interacción con usuarios.",
+      "Diseñamos plataformas personalizadas como sistemas de control interno, CRMs, gestión de inventarios y dashboards analíticos para optimizar la toma de decisiones.",
     features: [
-      "Asistentes inteligentes 24/7",
-      "Bots contextuales para ventas y soporte",
-      "Clasificación automática de información",
-      "Automatización de flujos con IA",
-      "Extracción y estructuración de documentos",
-    ],
-    icon: "Sparkles",
-    badge: "IA Aplicada",
-  },
-  {
-    id: "software-a-medida",
-    title: "Software a Medida",
-    category: "software",
-    shortDesc:
-      "Desarrollamos sistemas diseñados específicamente alrededor de las necesidades del negocio.",
-    fullDesc:
-      "Construimos plataformas robustas, escalables y seguras que se adaptan con precisión quirúrgica a las reglas de tu modelo de negocio.",
-    features: [
-      "Control de inventario en tiempo real",
-      "Sistemas de ventas y facturación",
-      "Gestión de clientes y CRM",
-      "Plataformas administrativas",
-      "Dashboards con analítica clave",
-      "APIs e integraciones seguras",
+      "Gestión de clientes y proveedores",
+      "Control de inventarios y operaciones",
+      "Paneles de administración personalizados",
+      "Dashboards con analítica en tiempo real",
+      "Gestión de roles y permisos de usuarios",
     ],
     icon: "Layers",
-    badge: "Sistemas & SaaS",
+    badge: "Software a Medida",
+  },
+  {
+    id: "sistemas-pos",
+    title: "Sistemas POS & Facturación",
+    category: "pos",
+    shortDesc:
+      "Punto de venta y control de caja diseñado para operar ventas presenciales con rapidez.",
+    fullDesc:
+      "Soluciones para agilizar el cobro en caja, registrar ventas al instante, controlar inventarios por sucursal y estructurar la facturación del comercio.",
+    features: [
+      "Punto de venta intuitivo y veloz",
+      "Apertura, arqueo y cierre de caja",
+      "Control de stock en tiempo real",
+      "Reportes detallados de ventas",
+      "Estructura lista para facturación",
+    ],
+    icon: "CreditCard",
+    badge: "Punto de Venta",
+  },
+  {
+    id: "programas-fidelizacion",
+    title: "Programas de Fidelización",
+    category: "loyalty",
+    shortDesc:
+      "Plataformas de lealtad digital para convertir clientes ocasionales en clientes recurrentes.",
+    fullDesc:
+      "Implementamos programas de recompensas, sistemas de puntos, sellos virtuales y tarjetas digitales con lectura QR para incentivar la recompra en tu negocio.",
+    features: [
+      "Tarjetas digitales de lealtad",
+      "Sistemas dinámicos de puntos y sellos",
+      "Catálogo de recompensas y canjes",
+      "Validación ágil mediante código QR",
+      "Historial de visitas y métricas de retención",
+    ],
+    icon: "HeartHandshake",
+    badge: "Fidelización",
+  },
+  {
+    id: "automatizacion-mantenimiento",
+    title: "Automatización & Mantenimiento",
+    category: "automation",
+    shortDesc:
+      "Conexión de herramientas digitales, eliminación de tareas manuales y soporte continuo.",
+    fullDesc:
+      "Conectamos tus sistemas mediante APIs, automatizamos notificaciones y flujos repetitivos, y aseguramos el mantenimiento técnico preventivo de tus plataformas.",
+    features: [
+      "Integración de sistemas mediante APIs",
+      "Automatización de notificaciones y alertas",
+      "Eliminación de tareas repetitivas",
+      "Monitoreo técnico y actualizaciones",
+      "Soporte y acompañamiento continuo",
+    ],
+    icon: "Cpu",
+    badge: "Automatización",
   },
 ];

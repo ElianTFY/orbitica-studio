@@ -1,4 +1,10 @@
-export type ServiceCategory = 'web' | 'automation' | 'ai' | 'software';
+export type ServiceCategory =
+  | 'web'
+  | 'ecommerce'
+  | 'systems'
+  | 'pos'
+  | 'loyalty'
+  | 'automation';
 
 export interface ServiceItem {
   id: string;
@@ -20,7 +26,9 @@ export interface ProjectItem {
   features: string[];
   tags: string[];
   clientSector: string;
-  mockupType: 'ecommerce-fashion' | 'ecommerce-delivery' | 'custom-dashboard';
+  statusBadge?: string;
+  isProprietary?: boolean;
+  mockupType: 'ecommerce-fashion' | 'ecommerce-delivery' | 'pos-system' | 'loyalty-platform';
   highlights: { label: string; value: string }[];
 }
 
@@ -28,14 +36,21 @@ export interface ProductItem {
   id: string;
   name: string;
   slug: string;
-  badge: 'EN DESARROLLO' | 'PRÓXIMAMENTE' | 'ACCESO ANTICIPADO';
+  badge: string;
+  category: string;
   tagline: string;
   description: string;
   objective: string;
   targetMarket: string;
-  plannedFeatures: string[];
   developmentNotice: string;
-  category: string;
+  plannedFeatures: string[];
+}
+
+export interface TrustIndicator {
+  id: string;
+  title: string;
+  description: string;
+  icon: string;
 }
 
 export interface EarlyAccessFormData {
@@ -48,17 +63,20 @@ export interface EarlyAccessFormData {
 
 export interface ContactFormData {
   name: string;
-  company: string;
+  company?: string;
   email: string;
-  phone: string;
-  serviceInterest:
+  phone?: string;
+  projectType:
     | 'web'
     | 'ecommerce'
+    | 'systems'
+    | 'pos'
+    | 'loyalty'
     | 'automation'
-    | 'ai'
-    | 'software'
     | 'other';
+  budget?: string;
   message: string;
+  consent: boolean;
 }
 
 export interface WhyUsPillar {

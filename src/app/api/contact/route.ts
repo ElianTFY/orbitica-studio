@@ -16,6 +16,16 @@ export async function POST(request: Request) {
       );
     }
 
+    if (!body.consent) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Debes autorizar el contacto para procesar tu solicitud.",
+        },
+        { status: 400 }
+      );
+    }
+
     // Basic email format validation
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(body.email)) {
@@ -28,26 +38,16 @@ export async function POST(request: Request) {
       );
     }
 
-    // =========================================================================
-    // PRODUCTION BACKEND INTEGRATION POINT
-    // -------------------------------------------------------------------------
-    // To connect to a live email provider or CRM in production, add your API keys
-    // in .env.local and uncomment/customize the corresponding service:
-    //
-    // 1. Resend (e.g. await resend.emails.send({ ... }))
-    // 2. SendGrid / Nodemailer
-    // 3. Supabase / Postgres insert into 'contact_leads'
-    // 4. Slack / Discord Webhook notification
-    // =========================================================================
-
     const payload = {
       receivedAt: new Date().toISOString(),
       name: body.name.trim(),
       company: body.company?.trim() || "No especificada",
       email: body.email.trim().toLowerCase(),
       phone: body.phone?.trim() || "No especificado",
-      serviceInterest: body.serviceInterest,
+      projectType: body.projectType || "web",
+      budget: body.budget || "No especificado",
       message: body.message.trim(),
+      consent: body.consent,
     };
 
     // Server-side logging for development inspection

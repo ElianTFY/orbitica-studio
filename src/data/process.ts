@@ -3,46 +3,68 @@ import { ProcessStep } from "@/types";
 export const processSteps: ProcessStep[] = [
   {
     step: "01",
-    title: "Entendemos el problema",
+    title: "Conocemos la idea",
     description:
-      "Analizamos en profundidad la operación real de tu negocio, los cuellos de botella actuales y los objetivos clave antes de escribir una sola línea de código.",
+      "Conversamos contigo para comprender el modelo de tu negocio, los retos que enfrentas y los objetivos específicos que deseas alcanzar.",
     deliverables: [
-      "Diagnóstico técnico y operativo",
-      "Definición de requerimientos clave",
-      "Alcance y hoja de ruta",
+      "Diagnóstico inicial",
+      "Reunión de alineación",
+      "Definición de expectativas",
     ],
   },
   {
     step: "02",
-    title: "Diseñamos la solución",
+    title: "Definimos la solución",
     description:
-      "Estructuramos la arquitectura de información, flujos de interacción y prototipos visuales orientados a resolver los retos específicos identificados.",
+      "Estructuramos la propuesta técnica, el alcance detallado, los requerimientos clave y el cronograma estimado de trabajo.",
     deliverables: [
-      "Arquitectura de software",
-      "Diseño de interfaz y experiencia (UI/UX)",
-      "Plan de integración de datos",
+      "Alcance del proyecto",
+      "Arquitectura técnica",
+      "Cronograma de entregas",
     ],
   },
   {
     step: "03",
-    title: "Construimos",
+    title: "Diseñamos la experiencia",
     description:
-      "Desarrollamos con código limpio, tipado estricto y estándares modernos de seguridad, aplicando pruebas continuas en cada iteración.",
+      "Creamos los flujos de navegación y los prototipos visuales de la interfaz, asegurando estética moderna, usabilidad y coherencia de marca.",
     deliverables: [
-      "Desarrollo frontend y backend modular",
-      "Integraciones con APIs y automatizaciones",
-      "Pruebas funcionales y de seguridad",
+      "Diseño de interfaces (UI)",
+      "Flujos de usuario (UX)",
+      "Prototipo interactivo",
     ],
   },
   {
     step: "04",
-    title: "Lanzamos y mejoramos",
+    title: "Desarrollamos el proyecto",
     description:
-      "Desplegamos en entornos de alta disponibilidad, monitoreamos el comportamiento en tiempo real y optimizamos continuamente según la retroalimentación.",
+      "Programamos con código limpio, modular y estándares de alto rendimiento, integrando bases de datos, APIs y lógica de negocio.",
     deliverables: [
-      "Puesta en marcha en producción",
-      "Capacitación y documentación",
-      "Soporte y evolución continua",
+      "Desarrollo frontend y backend",
+      "Integraciones de servicios",
+      "Revisiones continuas",
+    ],
+  },
+  {
+    step: "05",
+    title: "Probamos y publicamos",
+    description:
+      "Realizamos pruebas exhaustivas de funcionamiento, velocidad y visualización responsive antes de desplegar el sitio en producción.",
+    deliverables: [
+      "Pruebas de calidad y seguridad",
+      "Optimización de velocidad",
+      "Lanzamiento oficial en vivo",
+    ],
+  },
+  {
+    step: "06",
+    title: "Brindamos soporte",
+    description:
+      "Acompañamos a tu equipo con capacitación, monitoreo preventivo y actualizaciones para asegurar la continuidad operativa de tu solución.",
+    deliverables: [
+      "Capacitación de uso",
+      "Documentación técnica",
+      "Mantenimiento continuo",
     ],
   },
 ];

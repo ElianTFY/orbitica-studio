@@ -4,39 +4,40 @@ import React from "react";
 import { motion } from "framer-motion";
 import { SectionTitle } from "@/components/common/SectionTitle";
 import { servicesData } from "@/data/services";
-import { Globe, Cpu, Sparkles, Layers, CheckCircle2, ArrowRight } from "lucide-react";
+import { Globe, ShoppingBag, Layers, CreditCard, HeartHandshake, Cpu, CheckCircle2, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const iconMap: Record<string, React.ElementType> = {
   Globe,
-  Cpu,
-  Sparkles,
+  ShoppingBag,
   Layers,
+  CreditCard,
+  HeartHandshake,
+  Cpu,
 };
 
 export function Services() {
-  const handleServiceSelect = (serviceId: string) => {
+  const handleServiceSelect = (category: string) => {
     const el = document.getElementById("contacto");
     if (el) {
       el.scrollIntoView({ behavior: "smooth" });
-      // Custom event to trigger service preselection in contact form
       window.dispatchEvent(
-        new CustomEvent("select-service", { detail: { serviceId } })
+        new CustomEvent("select-project-type", { detail: { projectType: category } })
       );
     }
   };
 
   return (
-    <section id="servicios" className="py-20 sm:py-28 relative">
+    <section id="servicios" className="py-20 sm:py-28 relative" aria-labelledby="services-title">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionTitle
           tag="SERVICIOS"
           title="Soluciones digitales para hacer crecer tu negocio."
-          subtitle="Diseñamos e implementamos tecnología de vanguardia orientada a generar impacto directo en la productividad, ventas y escalabilidad de tu empresa."
+          subtitle="Diseñamos e implementamos software moderno, páginas web y sistemas a la medida con enfoque en usabilidad, rapidez y escalabilidad."
           align="center"
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           {servicesData.map((service, index) => {
             const IconComponent = iconMap[service.icon] || Globe;
 
@@ -46,45 +47,42 @@ export function Services() {
                 initial={{ opacity: 0, y: 25 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="group relative bg-[#1A1B1F]/70 hover:bg-[#1E2026] border border-[#CFCFD4]/10 hover:border-[#0EA5FF]/40 rounded-2xl p-6 sm:p-8 backdrop-blur-xl transition-all duration-300 flex flex-col justify-between hover:shadow-[0_10px_35px_-10px_rgba(14,165,255,0.18)]"
+                transition={{ duration: 0.4, delay: index * 0.08 }}
+                className="group relative bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[#0EA5FF]/50 rounded-3xl p-6 sm:p-8 transition-all duration-300 flex flex-col justify-between shadow-sm hover:shadow-[0_15px_35px_-10px_rgba(14,165,255,0.15)]"
               >
-                {/* Glowing Corner Accent on Hover */}
-                <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-[#0EA5FF]/10 to-transparent rounded-tr-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
-
                 <div>
                   {/* Top Bar with Icon and Badge */}
                   <div className="flex items-center justify-between mb-6">
-                    <div className="w-12 h-12 rounded-xl bg-[#121316] border border-[#0EA5FF]/20 flex items-center justify-center text-[#0EA5FF] shadow-[0_0_15px_rgba(14,165,255,0.15)] group-hover:scale-105 group-hover:border-[#0EA5FF]/40 transition-all duration-300">
-                      <IconComponent className="w-6 h-6" />
+                    <div className="w-12 h-12 rounded-2xl bg-[#0EA5FF]/10 border border-[#0EA5FF]/20 flex items-center justify-center text-[#0284C7] dark:text-[#0EA5FF] group-hover:scale-105 transition-transform">
+                      <IconComponent className="w-6 h-6" aria-hidden="true" />
                     </div>
                     {service.badge && (
-                      <span className="text-[11px] font-semibold tracking-wider uppercase text-[#CFCFD4]/70 bg-[#121316] px-3 py-1 rounded-full border border-[#CFCFD4]/10">
+                      <span className="text-[11px] font-semibold tracking-wider uppercase text-[var(--text-muted)] bg-[var(--bg-card-hover)] px-3 py-1 rounded-full border border-[var(--border-subtle)]">
                         {service.badge}
                       </span>
                     )}
                   </div>
 
                   {/* Title & Description */}
-                  <h3 className="text-xl sm:text-2xl font-bold text-[#E5E6EA] font-['Space_Grotesk'] group-hover:text-white transition-colors">
+                  <h3 className="text-xl font-bold text-[var(--text-primary)] font-['Space_Grotesk'] group-hover:text-[#0284C7] dark:group-hover:text-[#38BDF8] transition-colors">
                     {service.title}
                   </h3>
-                  <p className="mt-3 text-sm sm:text-base text-[#CFCFD4] leading-relaxed">
+                  <p className="mt-3 text-sm text-[var(--text-secondary)] leading-relaxed">
                     {service.shortDesc}
                   </p>
 
                   {/* Features List */}
-                  <div className="mt-6 pt-6 border-t border-[#CFCFD4]/10">
-                    <p className="text-xs font-semibold uppercase tracking-wider text-[#8E909A] mb-3">
+                  <div className="mt-6 pt-5 border-t border-[var(--border-subtle)]">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] mb-3">
                       Incluye & Capacidades:
                     </p>
-                    <ul className="space-y-2.5">
+                    <ul className="space-y-2">
                       {service.features.map((feature, fIdx) => (
                         <li
                           key={fIdx}
-                          className="flex items-start gap-2.5 text-xs sm:text-sm text-[#CFCFD4]"
+                          className="flex items-start gap-2 text-xs sm:text-sm text-[var(--text-secondary)]"
                         >
-                          <CheckCircle2 className="w-4 h-4 text-[#0EA5FF] shrink-0 mt-0.5" />
+                          <CheckCircle2 className="w-4 h-4 text-[#0EA5FF] shrink-0 mt-0.5" aria-hidden="true" />
                           <span>{feature}</span>
                         </li>
                       ))}
@@ -93,13 +91,13 @@ export function Services() {
                 </div>
 
                 {/* Bottom Interactive Link */}
-                <div className="mt-8 pt-4">
+                <div className="mt-8 pt-4 border-t border-[var(--border-subtle)]">
                   <button
-                    onClick={() => handleServiceSelect(service.id)}
-                    className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#0EA5FF] group-hover:text-[#38BDF8] hover:underline cursor-pointer transition-all"
+                    onClick={() => handleServiceSelect(service.category)}
+                    className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#0284C7] dark:text-[#0EA5FF] hover:underline cursor-pointer transition-all group-hover:translate-x-0.5"
                   >
-                    <span>Solicitar solución de {service.title}</span>
-                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                    <span>Cotizar {service.title}</span>
+                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
                   </button>
                 </div>
               </motion.div>

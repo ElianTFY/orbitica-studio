@@ -34,14 +34,19 @@ export function LegalModal({ isOpen, type, onClose }: LegalModalProps) {
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+      <div
+        className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="legal-modal-title"
+      >
         {/* Backdrop */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 bg-black/80 backdrop-blur-md"
+          className="fixed inset-0 bg-black/70 backdrop-blur-md"
         />
 
         {/* Modal Window */}
@@ -50,19 +55,22 @@ export function LegalModal({ isOpen, type, onClose }: LegalModalProps) {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.96, y: 10 }}
           transition={{ duration: 0.2 }}
-          className="relative w-full max-w-2xl max-h-[85vh] bg-[#1A1B1F] border border-[#CFCFD4]/15 rounded-2xl shadow-2xl overflow-hidden flex flex-col z-10"
+          className="relative w-full max-w-2xl max-h-[85vh] bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-2xl shadow-2xl overflow-hidden flex flex-col z-10"
         >
           {/* Header */}
-          <div className="flex items-center justify-between px-6 py-5 border-b border-[#CFCFD4]/10 bg-[#121316]">
+          <div className="flex items-center justify-between px-6 py-5 border-b border-[var(--border-subtle)] bg-[var(--bg-card-hover)]">
             <div className="flex items-center gap-3">
-              <div className="p-2 rounded-lg bg-[#0EA5FF]/10 text-[#0EA5FF]">
+              <div className="p-2 rounded-lg bg-[#0EA5FF]/10 text-[#0284C7] dark:text-[#0EA5FF]">
                 {isPrivacy ? (
                   <Shield className="w-5 h-5" />
                 ) : (
                   <FileText className="w-5 h-5" />
                 )}
               </div>
-              <h3 className="text-lg font-bold text-[#E5E6EA] font-['Space_Grotesk']">
+              <h3
+                id="legal-modal-title"
+                className="text-lg font-bold text-[var(--text-primary)] font-['Space_Grotesk']"
+              >
                 {isPrivacy
                   ? "Política de Privacidad"
                   : "Términos del Servicio"}
@@ -70,7 +78,7 @@ export function LegalModal({ isOpen, type, onClose }: LegalModalProps) {
             </div>
             <button
               onClick={onClose}
-              className="text-[#CFCFD4] hover:text-white p-1.5 rounded-lg hover:bg-white/5 transition-colors cursor-pointer"
+              className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] p-1.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer"
               aria-label="Cerrar modal"
             >
               <X className="w-5 h-5" />
@@ -78,11 +86,11 @@ export function LegalModal({ isOpen, type, onClose }: LegalModalProps) {
           </div>
 
           {/* Content */}
-          <div className="p-6 sm:p-8 overflow-y-auto space-y-6 text-sm text-[#CFCFD4] leading-relaxed">
+          <div className="p-6 sm:p-8 overflow-y-auto space-y-6 text-sm text-[var(--text-secondary)] leading-relaxed">
             {isPrivacy ? (
               <>
                 <div>
-                  <h4 className="text-[#E5E6EA] font-semibold text-base mb-2">
+                  <h4 className="text-[var(--text-primary)] font-semibold text-base mb-2">
                     1. Recopilación de Información
                   </h4>
                   <p>
@@ -90,23 +98,22 @@ export function LegalModal({ isOpen, type, onClose }: LegalModalProps) {
                     clientes y visitantes. Únicamente recopilamos información de
                     contacto (nombre, correo electrónico, teléfono y nombre de
                     empresa) suministrada voluntariamente a través de nuestros
-                    formularios de cotización y acceso anticipado a productos.
+                    formularios de cotización y contacto.
                   </p>
                 </div>
                 <div>
-                  <h4 className="text-[#E5E6EA] font-semibold text-base mb-2">
+                  <h4 className="text-[var(--text-primary)] font-semibold text-base mb-2">
                     2. Uso de la Información
                   </h4>
                   <p>
                     La información proporcionada se utiliza exclusivamente para:
-                    responder a consultas de proyectos, enviar información sobre
-                    el estado de nuestros productos en fase de acceso anticipado
-                    y brindar cotizaciones personalizadas. No vendemos ni
+                    responder a consultas de proyectos, evaluar requerimientos
+                    técnicos y brindar cotizaciones personalizadas. No vendemos ni
                     cedemos datos a terceros.
                   </p>
                 </div>
                 <div>
-                  <h4 className="text-[#E5E6EA] font-semibold text-base mb-2">
+                  <h4 className="text-[var(--text-primary)] font-semibold text-base mb-2">
                     3. Seguridad y Confidencialidad
                   </h4>
                   <p>
@@ -118,37 +125,34 @@ export function LegalModal({ isOpen, type, onClose }: LegalModalProps) {
             ) : (
               <>
                 <div>
-                  <h4 className="text-[#E5E6EA] font-semibold text-base mb-2">
+                  <h4 className="text-[var(--text-primary)] font-semibold text-base mb-2">
                     1. Servicios Profesionales
                   </h4>
                   <p>
-                    Orbítica Studio provee servicios de consultoría, desarrollo
-                    de software, desarrollo web y automatización de procesos
-                    bajo acuerdos de servicio personalizados con cada cliente.
+                    Orbítica Studio provee servicios de diseño, consultoría, desarrollo
+                    de software, plataformas e-commerce y automatización de procesos
+                    bajo acuerdos de servicio transparentes con cada cliente.
                   </p>
                 </div>
                 <div>
-                  <h4 className="text-[#E5E6EA] font-semibold text-base mb-2">
-                    2. Productos en Desarrollo (Beta / Early Access)
+                  <h4 className="text-[var(--text-primary)] font-semibold text-base mb-2">
+                    2. Proyectos y Propiedad Intelectual
                   </h4>
                   <p>
-                    Las plataformas como Orbítica POS y Orbítica Loyalty se
-                    encuentran en fase de desarrollo activo. El registro en el
-                    programa de acceso anticipado no garantiza disponibilidad
-                    inmediata ni constituye una relación contractual de servicio
-                    hasta el lanzamiento formal y firma del acuerdo
-                    correspondiente.
+                    Todo el código desarrollado a medida para nuestros clientes es
+                    entregado con total transparencia de acuerdo con los términos
+                    convenidos en cada propuesta comercial.
                   </p>
                 </div>
                 <div>
-                  <h4 className="text-[#E5E6EA] font-semibold text-base mb-2">
-                    3. Propiedad Intelectual
+                  <h4 className="text-[var(--text-primary)] font-semibold text-base mb-2">
+                    3. Plataformas en Desarrollo
                   </h4>
                   <p>
-                    Todo el contenido, marcas registradas, isotipos y código
-                    fuente mostrados en este sitio web son propiedad exclusiva
-                    de Orbítica Studio o de sus respectivos titulares bajo
-                    licencia.
+                    Las soluciones propias como Orbítica POS y Orbítica Loyalty se
+                    encuentran en fase de desarrollo activo y serán puestas a
+                    disposición del público conforme se completen sus respectivas
+                    fases de prueba.
                   </p>
                 </div>
               </>
@@ -156,7 +160,7 @@ export function LegalModal({ isOpen, type, onClose }: LegalModalProps) {
           </div>
 
           {/* Footer */}
-          <div className="px-6 py-4 border-t border-[#CFCFD4]/10 bg-[#121316] flex justify-end">
+          <div className="px-6 py-4 border-t border-[var(--border-subtle)] bg-[var(--bg-card-hover)] flex justify-end">
             <Button variant="secondary" size="sm" onClick={onClose}>
               Entendido
             </Button>

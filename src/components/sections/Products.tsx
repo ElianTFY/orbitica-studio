@@ -108,7 +108,7 @@ export function Products() {
                       Funcionalidades en Desarrollo:
                     </h4>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                      {product.plannedFeatures.map((feat, fIdx) => (
+                      {product.plannedFeatures.map((feat: string, fIdx: number) => (
                         <div
                           key={fIdx}
                           className="flex items-start gap-2 text-xs text-[#CFCFD4]"

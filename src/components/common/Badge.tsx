@@ -23,11 +23,11 @@ export function Badge({
 
   const variantStyles = {
     development:
-      "bg-[#0EA5FF]/10 text-[#0EA5FF] border border-[#0EA5FF]/30 shadow-[0_0_12px_rgba(14,165,255,0.15)]",
-    blue: "bg-[#0EA5FF]/15 text-[#38BDF8] border border-[#0EA5FF]/25",
-    neutral: "bg-[#1A1B1F] text-[#CFCFD4] border border-[#CFCFD4]/15",
-    success: "bg-emerald-500/10 text-emerald-400 border border-emerald-500/25",
-    outline: "bg-transparent text-[#CFCFD4] border border-[#CFCFD4]/20",
+      "bg-[#0EA5FF]/10 text-[#0284C7] dark:text-[#0EA5FF] border border-[#0EA5FF]/30 shadow-[0_0_12px_rgba(14,165,255,0.15)]",
+    blue: "bg-[#0EA5FF]/15 text-[#0284C7] dark:text-[#38BDF8] border border-[#0EA5FF]/30",
+    neutral: "bg-[var(--bg-surface)] text-[var(--text-secondary)] border border-[var(--border-subtle)]",
+    success: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25",
+    outline: "bg-transparent text-[var(--text-secondary)] border border-[var(--border-subtle)]",
   }[variant];
 
   return (

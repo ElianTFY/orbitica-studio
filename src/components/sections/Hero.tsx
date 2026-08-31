@@ -3,8 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/common/Button";
-import { Badge } from "@/components/common/Badge";
-import { ArrowUpRight, ChevronRight, Terminal, Cpu, Sparkles, Layers, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, ChevronRight, CheckCircle2, ShieldCheck, Zap, Code2 } from "lucide-react";
 
 export function Hero() {
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
@@ -32,17 +31,18 @@ export function Hero() {
   return (
     <section
       id="hero"
-      className="relative min-h-[92vh] sm:min-h-screen flex items-center justify-center pt-28 sm:pt-32 pb-16 sm:pb-24 overflow-hidden"
+      className="relative min-h-[90vh] sm:min-h-screen flex items-center justify-center pt-28 sm:pt-36 pb-16 sm:pb-24 overflow-hidden"
+      aria-label="Presentación principal"
     >
-      {/* Background Gradient & Grid */}
+      {/* Ambient Lighting & Pattern */}
       <div className="absolute inset-0 radial-bg pointer-events-none" />
-      <div className="absolute inset-0 grid-pattern opacity-40 pointer-events-none" />
+      <div className="absolute inset-0 grid-pattern opacity-60 pointer-events-none" />
 
-      {/* Subtle Orbital Background Visuals */}
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden">
-        {/* Outer Orbit Ring */}
+      {/* Orbital Visual Lines */}
+      <div className="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden" aria-hidden="true">
+        {/* Outer Orbit */}
         <div
-          className="w-[600px] h-[600px] sm:w-[850px] sm:h-[850px] rounded-full border border-[#CFCFD4]/[0.04] animate-orbit-slow absolute"
+          className="w-[620px] h-[620px] sm:w-[880px] sm:h-[880px] rounded-full border border-[var(--border-subtle)] animate-orbit-slow absolute opacity-70"
           style={{
             transform: `translate(${mousePos.x * 0.4}px, ${mousePos.y * 0.4}px)`,
           }}
@@ -50,34 +50,34 @@ export function Hero() {
           <div className="absolute -top-1.5 left-1/2 w-3 h-3 rounded-full bg-[#0EA5FF] shadow-[0_0_15px_#0EA5FF]" />
         </div>
 
-        {/* Middle Orbit Ring */}
+        {/* Middle Orbit */}
         <div
-          className="w-[420px] h-[420px] sm:w-[600px] sm:h-[600px] rounded-full border border-[#0EA5FF]/[0.08] animate-orbit-reverse absolute"
+          className="w-[420px] h-[420px] sm:w-[620px] sm:h-[620px] rounded-full border border-[#0EA5FF]/20 animate-orbit-reverse absolute opacity-80"
           style={{
             transform: `translate(${mousePos.x * -0.3}px, ${mousePos.y * -0.3}px)`,
           }}
         >
-          <div className="absolute top-1/3 -right-1 w-2 h-2 rounded-full bg-white shadow-[0_0_12px_#ffffff]" />
+          <div className="absolute top-1/3 -right-1 w-2.5 h-2.5 rounded-full bg-[#0EA5FF] shadow-[0_0_12px_#0EA5FF]" />
         </div>
 
-        {/* Inner Glowing Core */}
-        <div className="w-[280px] h-[280px] sm:w-[400px] sm:h-[400px] rounded-full bg-gradient-to-br from-[#0EA5FF]/[0.07] to-transparent blur-3xl animate-pulse-glow" />
+        {/* Inner Glow Core */}
+        <div className="w-[300px] h-[300px] sm:w-[450px] sm:h-[450px] rounded-full bg-gradient-to-br from-[#0EA5FF]/10 to-transparent blur-3xl animate-pulse-glow" />
       </div>
 
       <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center z-10">
-        {/* Top Tech Badge */}
+        {/* Top Agency Badge */}
         <motion.div
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
           className="inline-flex items-center gap-2 mb-6 sm:mb-8"
         >
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#1A1B1F]/90 border border-[#0EA5FF]/30 text-xs text-[#E5E6EA] shadow-[0_0_20px_-5px_rgba(14,165,255,0.3)]">
-            <span className="relative flex h-2 w-2">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-xs text-[var(--text-secondary)] shadow-sm">
+            <span className="relative flex h-2 w-2" aria-hidden="true">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#0EA5FF] opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-[#0EA5FF]"></span>
             </span>
-            <span className="text-[#CFCFD4]">Ingeniería & Software para Negocios</span>
+            <span className="font-medium text-[var(--text-primary)]">Estudio de Desarrollo & Soluciones Digitales</span>
             <span className="text-[#0EA5FF] font-semibold">| Costa Rica</span>
           </div>
         </motion.div>
@@ -87,11 +87,11 @@ export function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.1 }}
-          className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-extrabold tracking-tight text-[#E5E6EA] font-['Space_Grotesk'] leading-[1.08] sm:leading-[1.05]"
+          className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-[var(--text-primary)] font-['Space_Grotesk'] leading-[1.12] sm:leading-[1.08]"
         >
-          Tecnología que{" "}
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-[#E5E6EA] to-[#0EA5FF]">
-            impulsa negocios.
+          Creamos tecnología que{" "}
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#0284C7] via-[#0EA5FF] to-[#38BDF8]">
+            impulsa tu negocio.
           </span>
         </motion.h1>
 
@@ -100,13 +100,13 @@ export function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="mt-6 sm:mt-8 text-lg sm:text-xl md:text-2xl text-[#CFCFD4] max-w-3xl mx-auto font-normal leading-relaxed"
+          className="mt-6 sm:mt-8 text-lg sm:text-xl md:text-2xl text-[var(--text-secondary)] max-w-3xl mx-auto font-normal leading-relaxed"
         >
-          Creamos páginas web, automatizaciones y software diseñado para hacer
-          que los negocios trabajen mejor.
+          Diseñamos páginas web, tiendas en línea y sistemas personalizados que
+          convierten ideas en soluciones digitales profesionales.
         </motion.p>
 
-        {/* Call to Actions */}
+        {/* CTAs */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -116,11 +116,11 @@ export function Hero() {
           <Button
             variant="primary"
             size="lg"
-            className="w-full sm:w-auto px-8 shadow-[0_0_30px_rgba(14,165,255,0.4)]"
+            className="w-full sm:w-auto px-8 shadow-[0_0_25px_rgba(14,165,255,0.35)]"
             onClick={() => scrollToSection("contacto")}
-            rightIcon={<ArrowUpRight className="w-4 h-4" />}
+            rightIcon={<ArrowUpRight className="w-4 h-4" aria-hidden="true" />}
           >
-            Solicitar cotización
+            Cotizar mi proyecto
           </Button>
 
           <Button
@@ -128,65 +128,57 @@ export function Hero() {
             size="lg"
             className="w-full sm:w-auto px-8"
             onClick={() => scrollToSection("proyectos")}
-            rightIcon={<ChevronRight className="w-4 h-4" />}
+            rightIcon={<ChevronRight className="w-4 h-4" aria-hidden="true" />}
           >
-            Ver nuestros proyectos
+            Ver proyectos
           </Button>
         </motion.div>
 
-        {/* Floating Interactive Tech Pillars Ribbon */}
+        {/* Floating Digital Nodes / Status Indicators */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 25 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.45 }}
-          className="mt-16 sm:mt-24 pt-8 border-t border-[#CFCFD4]/10 grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 text-left"
+          className="mt-16 sm:mt-20 pt-8 border-t border-[var(--border-subtle)] grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 text-left"
         >
-          <div className="p-4 rounded-xl bg-[#1A1B1F]/40 border border-[#CFCFD4]/10 backdrop-blur-sm">
-            <div className="flex items-center gap-2.5 text-[#0EA5FF] mb-1.5">
-              <Layers className="w-4 h-4" />
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#E5E6EA]">
-                Desarrollo Web
+          <div className="p-3.5 sm:p-4 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] shadow-sm">
+            <div className="flex items-center gap-2 text-[#0EA5FF] mb-1">
+              <Zap className="w-4 h-4" aria-hidden="true" />
+              <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)]">
+                Alto Rendimiento
               </span>
             </div>
-            <p className="text-xs text-[#8E909A] leading-relaxed">
-              Fast loading, responsive y orientado a conversión.
-            </p>
+            <p className="text-xs text-[var(--text-muted)]">Carga veloz y arquitectura optimizada.</p>
           </div>
 
-          <div className="p-4 rounded-xl bg-[#1A1B1F]/40 border border-[#CFCFD4]/10 backdrop-blur-sm">
-            <div className="flex items-center gap-2.5 text-[#0EA5FF] mb-1.5">
-              <Cpu className="w-4 h-4" />
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#E5E6EA]">
-                Automatización
+          <div className="p-3.5 sm:p-4 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] shadow-sm">
+            <div className="flex items-center gap-2 text-[#0EA5FF] mb-1">
+              <Code2 className="w-4 h-4" aria-hidden="true" />
+              <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)]">
+                Código a Medida
               </span>
             </div>
-            <p className="text-xs text-[#8E909A] leading-relaxed">
-              Flujos conectados y eliminación de fricción manual.
-            </p>
+            <p className="text-xs text-[var(--text-muted)]">Desarrollos escalables sin atajos.</p>
           </div>
 
-          <div className="p-4 rounded-xl bg-[#1A1B1F]/40 border border-[#CFCFD4]/10 backdrop-blur-sm">
-            <div className="flex items-center gap-2.5 text-[#0EA5FF] mb-1.5">
-              <Sparkles className="w-4 h-4" />
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#E5E6EA]">
-                Inteligencia Artificial
+          <div className="p-3.5 sm:p-4 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] shadow-sm">
+            <div className="flex items-center gap-2 text-[#0EA5FF] mb-1">
+              <ShieldCheck className="w-4 h-4" aria-hidden="true" />
+              <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)]">
+                Seguridad Total
               </span>
             </div>
-            <p className="text-xs text-[#8E909A] leading-relaxed">
-              Asistentes 24/7 y procesamiento inteligente de datos.
-            </p>
+            <p className="text-xs text-[var(--text-muted)]">Buenas prácticas y protección de datos.</p>
           </div>
 
-          <div className="p-4 rounded-xl bg-[#1A1B1F]/40 border border-[#CFCFD4]/10 backdrop-blur-sm">
-            <div className="flex items-center gap-2.5 text-[#0EA5FF] mb-1.5">
-              <Terminal className="w-4 h-4" />
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#E5E6EA]">
-                Software a Medida
+          <div className="p-3.5 sm:p-4 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] shadow-sm">
+            <div className="flex items-center gap-2 text-[#0EA5FF] mb-1">
+              <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
+              <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)]">
+                100% Responsive
               </span>
             </div>
-            <p className="text-xs text-[#8E909A] leading-relaxed">
-              Sistemas adaptados a las reglas reales de tu negocio.
-            </p>
+            <p className="text-xs text-[var(--text-muted)]">Diseñado para móviles y pantallas grandes.</p>
           </div>
         </motion.div>
       </div>

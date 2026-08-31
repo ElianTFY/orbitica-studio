@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Space_Grotesk, Inter } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/config/site";
+import { ThemeProvider } from "@/components/common/ThemeProvider";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -22,17 +23,20 @@ export const metadata: Metadata = {
     template: "%s | Orbítica Studio",
   },
   description:
-    "Orbítica Studio desarrolla páginas web, automatizaciones, inteligencia artificial y software para negocios en Costa Rica.",
+    "Orbítica Studio diseña páginas web, tiendas en línea, sistemas empresariales, sistemas POS y programas de fidelización en Costa Rica.",
   keywords: [
     "Desarrollo Web Costa Rica",
+    "Páginas Web Profesionales",
+    "Tiendas en Línea Costa Rica",
+    "Sistemas Empresariales Costa Rica",
+    "Sistemas POS Costa Rica",
+    "Facturación y Punto de Venta",
+    "Programas de Fidelización",
     "Automatización de Procesos",
-    "Inteligencia Artificial para Negocios",
     "Software a Medida Costa Rica",
-    "E-commerce Costa Rica",
     "Orbítica Studio",
     "Orbítica POS",
     "Orbítica Loyalty",
-    "Sistemas SaaS",
   ],
   authors: [{ name: "Orbítica Studio" }],
   creator: "Orbítica Studio",
@@ -54,14 +58,14 @@ export const metadata: Metadata = {
     url: siteConfig.url,
     title: "Orbítica Studio | Desarrollo Web, Automatización y Software",
     description:
-      "Orbítica Studio desarrolla páginas web, automatizaciones, inteligencia artificial y software para negocios en Costa Rica.",
+      "Diseñamos páginas web, tiendas en línea y sistemas personalizados que convierten ideas en soluciones digitales profesionales.",
     siteName: siteConfig.name,
     images: [
       {
         url: siteConfig.ogImage,
         width: 1200,
         height: 630,
-        alt: "Orbítica Studio - Tecnología que impulsa negocios",
+        alt: "Orbítica Studio - Tecnología que impulsa tu negocio",
       },
     ],
   },
@@ -69,7 +73,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Orbítica Studio | Desarrollo Web, Automatización y Software",
     description:
-      "Orbítica Studio desarrolla páginas web, automatizaciones, inteligencia artificial y software para negocios en Costa Rica.",
+      "Diseñamos páginas web, tiendas en línea y sistemas personalizados que convierten ideas en soluciones digitales profesionales.",
     images: [siteConfig.ogImage],
   },
   alternates: {
@@ -122,7 +126,6 @@ export default function RootLayout({
         knowsAbout: [
           "Web Development",
           "Process Automation",
-          "Artificial Intelligence",
           "Custom Software Development",
           "POS Systems",
           "Customer Loyalty Platforms",
@@ -164,15 +167,37 @@ export default function RootLayout({
     <html
       lang="es"
       className={`${spaceGrotesk.variable} ${inter.variable} scroll-smooth dark`}
+      suppressHydrationWarning
     >
       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              try {
+                var theme = localStorage.getItem('orbitica_theme');
+                if (theme === 'light') {
+                  document.documentElement.classList.remove('dark');
+                  document.documentElement.classList.add('light');
+                } else if (theme === 'dark') {
+                  document.documentElement.classList.add('dark');
+                  document.documentElement.classList.remove('light');
+                } else if (window.matchMedia('(prefers-color-scheme: light)').matches) {
+                  document.documentElement.classList.remove('dark');
+                  document.documentElement.classList.add('light');
+                }
+              } catch (e) {}
+            `,
+          }}
+        />
       </head>
-      <body className="bg-[#0A0A0A] text-[#E5E6EA] font-sans antialiased selection:bg-[#0EA5FF]/20 selection:text-white">
-        {children}
+      <body className="bg-[var(--bg-primary)] text-[var(--text-primary)] font-sans antialiased selection:bg-[#0EA5FF]/20 selection:text-white transition-colors duration-200">
+        <ThemeProvider>
+          {children}
+        </ThemeProvider>
       </body>
     </html>
   );

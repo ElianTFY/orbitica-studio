@@ -42,8 +42,8 @@ export const siteConfig = {
     { label: "Inicio", href: "#hero" },
     { label: "Servicios", href: "#servicios" },
     { label: "Proyectos", href: "#proyectos" },
-    { label: "Productos", href: "#productos" },
     { label: "Nosotros", href: "#nosotros" },
+    { label: "Proceso", href: "#proceso" },
     { label: "Contacto", href: "#contacto" },
   ],
 };

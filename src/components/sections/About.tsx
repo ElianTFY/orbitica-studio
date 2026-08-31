@@ -3,102 +3,97 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { SectionTitle } from "@/components/common/SectionTitle";
-import { Logo } from "@/components/common/Logo";
-import { MapPin, Code2, Rocket, HeartHandshake } from "lucide-react";
+import { Terminal, Shield, Zap, Sparkles, MapPin } from "lucide-react";
 
 export function About() {
   return (
     <section id="nosotros" className="py-20 sm:py-28 relative">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionTitle
-          tag="SOBRE ORBÍTICA"
-          title="Nuestra Visión y Compromiso"
-          subtitle="Una empresa tecnológica enfocada en resolver retos reales con software moderno y bien construido."
+          tag="NOSOTROS"
+          title="Transformamos ideas en productos digitales listos para crecer."
+          subtitle="En Orbítica Studio combinamos diseño estratégico e ingeniería moderna para desarrollar soluciones que resuelven necesidades reales de negocios y emprendedores."
           align="center"
         />
 
-        <motion.div
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="relative bg-gradient-to-b from-[#1A1B1F] to-[#121316] border border-[#CFCFD4]/15 rounded-3xl p-8 sm:p-12 shadow-2xl backdrop-blur-xl overflow-hidden"
-        >
-          {/* Subtle Glow Node */}
-          <div className="absolute top-0 right-1/4 w-80 h-80 bg-[#0EA5FF]/[0.08] blur-3xl rounded-full pointer-events-none" />
-
-          <div className="relative z-10 space-y-6 sm:space-y-8">
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-6 border-b border-[#CFCFD4]/10">
-              <Logo variant="full" size="md" />
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0A0A0A] border border-[#CFCFD4]/10 text-xs text-[#CFCFD4]">
-                <MapPin className="w-3.5 h-3.5 text-[#0EA5FF]" />
-                <span>San José, Costa Rica</span>
-              </div>
-            </div>
-
-            {/* Honest and Direct Narrative from requirements */}
-            <div className="space-y-5 text-base sm:text-lg text-[#CFCFD4] leading-relaxed font-normal">
-              <p className="text-[#E5E6EA] font-medium text-lg sm:text-xl leading-relaxed">
-                Orbítica Studio nace con una idea sencilla:{" "}
-                <span className="text-[#0EA5FF] font-semibold">
-                  utilizar tecnología para ayudar a los negocios a trabajar mejor.
-                </span>
-              </p>
-
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          {/* Text Narrative */}
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="lg:col-span-7 space-y-6 text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed"
+          >
+            <div className="p-6 sm:p-8 rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] space-y-4 shadow-sm">
+              <h3 className="text-xl font-bold text-[var(--text-primary)] font-['Space_Grotesk'] flex items-center gap-2">
+                <Sparkles className="w-5 h-5 text-[#0EA5FF]" />
+                Nuestra Filosofía de Trabajo
+              </h3>
               <p>
-                Desarrollamos páginas web, automatizaciones y software enfocado
-                en resolver problemas reales. Creemos en el código limpio, la
-                velocidad operativa y las interfaces diseñadas para personas, no
-                para impresionar con complejidad innecesaria.
+                Creemos que la tecnología debe ser una palanca práctica y accesible para cualquier empresa, no una barrera compleja. Por eso, cada proyecto que tomamos inicia con un entendimiento profundo del modelo operativo de nuestros clientes.
               </p>
-
               <p>
-                Al mismo tiempo, estamos construyendo nuestros propios productos
-                tecnológicos para negocios en Costa Rica, aportando herramientas
-                robustas de gestión y fidelización adaptadas a nuestro mercado.
+                Ya sea que necesites una presencia web sólida para captar clientes, una tienda en línea lista para procesar pagos de forma segura, o un sistema a medida para ordenar tus inventarios y ventas, nos enfocamos en entregar herramientas funcionales, rápidas y visualmente impecables.
               </p>
+              <div className="pt-3 flex items-center gap-2 text-xs text-[var(--text-muted)] font-mono">
+                <MapPin className="w-4 h-4 text-[#0EA5FF]" />
+                <span>Base de operaciones en San José, Costa Rica • Proyectos para toda la región</span>
+              </div>
             </div>
+          </motion.div>
 
-            {/* Value Highlights */}
-            <div className="pt-8 border-t border-[#CFCFD4]/10 grid grid-cols-1 sm:grid-cols-3 gap-4 text-left">
-              <div className="p-4 rounded-xl bg-[#0A0A0A]/60 border border-[#CFCFD4]/10">
-                <div className="flex items-center gap-2 text-[#0EA5FF] mb-1">
-                  <Code2 className="w-4 h-4" />
-                  <span className="text-xs font-semibold uppercase tracking-wider text-[#E5E6EA]">
-                    Desarrollo Real
-                  </span>
-                </div>
-                <p className="text-xs text-[#8E909A]">
-                  Código mantenible y arquitecturas modernas sin atajos.
-                </p>
+          {/* Core Values Cards */}
+          <motion.div
+            initial={{ opacity: 0, x: 20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="lg:col-span-5 space-y-4"
+          >
+            <div className="p-5 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] flex items-start gap-4 shadow-sm">
+              <div className="w-10 h-10 rounded-xl bg-[#0EA5FF]/10 text-[#0284C7] dark:text-[#0EA5FF] flex items-center justify-center shrink-0">
+                <Terminal className="w-5 h-5" />
               </div>
-
-              <div className="p-4 rounded-xl bg-[#0A0A0A]/60 border border-[#CFCFD4]/10">
-                <div className="flex items-center gap-2 text-[#0EA5FF] mb-1">
-                  <Rocket className="w-4 h-4" />
-                  <span className="text-xs font-semibold uppercase tracking-wider text-[#E5E6EA]">
-                    Productos Propios
-                  </span>
-                </div>
-                <p className="text-xs text-[#8E909A]">
-                  Innovación continua en plataformas SaaS como POS y Loyalty.
-                </p>
-              </div>
-
-              <div className="p-4 rounded-xl bg-[#0A0A0A]/60 border border-[#CFCFD4]/10">
-                <div className="flex items-center gap-2 text-[#0EA5FF] mb-1">
-                  <HeartHandshake className="w-4 h-4" />
-                  <span className="text-xs font-semibold uppercase tracking-wider text-[#E5E6EA]">
-                    Transparencia
-                  </span>
-                </div>
-                <p className="text-xs text-[#8E909A]">
-                  Comunicación clara, directa y sin métricas ficticias.
+              <div>
+                <h4 className="text-sm font-bold text-[var(--text-primary)] font-['Space_Grotesk']">
+                  Código Limpio y Moderno
+                </h4>
+                <p className="mt-1 text-xs text-[var(--text-secondary)]">
+                  Utilizamos tecnologías consolidadas como TypeScript, Next.js y React para asegurar rendimiento y facilidad de mantenimiento.
                 </p>
               </div>
             </div>
-          </div>
-        </motion.div>
+
+            <div className="p-5 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] flex items-start gap-4 shadow-sm">
+              <div className="w-10 h-10 rounded-xl bg-[#0EA5FF]/10 text-[#0284C7] dark:text-[#0EA5FF] flex items-center justify-center shrink-0">
+                <Shield className="w-5 h-5" />
+              </div>
+              <div>
+                <h4 className="text-sm font-bold text-[var(--text-primary)] font-['Space_Grotesk']">
+                  Transparencia y Claridad
+                </h4>
+                <p className="mt-1 text-xs text-[var(--text-secondary)]">
+                  Precios acordados, cronogramas realistas y entregas medibles sin costos ocultos ni tecnicismos innecesarios.
+                </p>
+              </div>
+            </div>
+
+            <div className="p-5 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] flex items-start gap-4 shadow-sm">
+              <div className="w-10 h-10 rounded-xl bg-[#0EA5FF]/10 text-[#0284C7] dark:text-[#0EA5FF] flex items-center justify-center shrink-0">
+                <Zap className="w-5 h-5" />
+              </div>
+              <div>
+                <h4 className="text-sm font-bold text-[var(--text-primary)] font-['Space_Grotesk']">
+                  Enfoque en Resultados
+                </h4>
+                <p className="mt-1 text-xs text-[var(--text-secondary)]">
+                  Cada botón, formulario y sección está pensada para aportar valor directo a la operación y crecimiento de tu negocio.
+                </p>
+              </div>
+            </div>
+          </motion.div>
+        </div>
       </div>
     </section>
   );

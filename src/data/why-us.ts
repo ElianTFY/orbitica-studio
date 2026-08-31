@@ -2,51 +2,51 @@ import { WhyUsPillar } from "@/types";
 
 export const whyUsPillars: WhyUsPillar[] = [
   {
-    id: "diseno-estrategico",
+    id: "adaptadas",
     number: "01",
-    title: "Diseño estratégico",
+    title: "Soluciones adaptadas a cada negocio",
     description:
-      "No creamos interfaces genéricas. Diseñamos cada elemento visual con un propósito claro de usabilidad, conversión y coherencia con la identidad de tu marca.",
-    icon: "Compass",
+      "No forzamos plantillas genéricas. Analizamos cómo opera tu empresa y construimos herramientas que se ajustan con precisión a tus objetivos.",
+    icon: "Sliders",
   },
   {
-    id: "codigo-escalable",
+    id: "diseno-estrategico",
     number: "02",
-    title: "Código escalable",
+    title: "Diseño moderno y estratégico",
     description:
-      "Arquitecturas limpias y modulares preparadas para crecer con tu empresa sin deuda técnica ni cuellos de botella inesperados.",
-    icon: "Terminal",
-  },
-  {
-    id: "automatizacion",
-    number: "03",
-    title: "Automatización",
-    description:
-      "Conectamos tus sistemas para eliminar fricción manual, reducir errores humanos y permitir que tu equipo se concentre en tareas de alto impacto.",
-    icon: "Workflow",
-  },
-  {
-    id: "experiencia-usuario",
-    number: "04",
-    title: "Experiencia de usuario",
-    description:
-      "Navegación intuitiva, tiempos de respuesta instantáneos y layouts diseñados para que tus clientes y colaboradores operen sin curvas de aprendizaje complejas.",
+      "Creamos interfaces visualmente atractivas, intuitivas y pensadas para facilitar la interacción y aumentar la conversión de clientes.",
     icon: "Layout",
   },
   {
-    id: "seguridad",
-    number: "05",
-    title: "Seguridad",
+    id: "comunicacion-clara",
+    number: "03",
+    title: "Comunicación clara durante el desarrollo",
     description:
-      "Buenas prácticas rigurosas en manejo de datos, autenticación, protección de endpoints y gestión de credenciales.",
+      "Trabajamos con total transparencia, manteniendo contacto continuo, entregas periódicas y retroalimentación constante en cada etapa.",
+    icon: "MessageSquare",
+  },
+  {
+    id: "escalabilidad-seguridad",
+    number: "04",
+    title: "Sistemas escalables y seguros",
+    description:
+      "Arquitecturas de software bien estructuradas, preparadas para crecer con el volumen de tu negocio bajo buenas prácticas de seguridad.",
     icon: "ShieldCheck",
   },
   {
-    id: "rendimiento",
-    number: "06",
-    title: "Rendimiento",
+    id: "optimizacion-dispositivos",
+    number: "05",
+    title: "Optimización para todos los dispositivos",
     description:
-      "Optimizamos cada byte: carga inicial ultrarrápida, renderizado eficiente y puntuaciones sobresalientes en estándares de rendimiento web.",
-    icon: "Zap",
+      "Garantizamos que cada sitio y sistema funcione con velocidad y estética perfecta en celulares, tablets, laptops y pantallas de escritorio.",
+    icon: "Smartphone",
+  },
+  {
+    id: "acompanamiento-entrega",
+    number: "06",
+    title: "Acompañamiento después de la entrega",
+    description:
+      "No desaparecemos al publicar el proyecto. Brindamos soporte técnico, capacitación para tu equipo y mantenimiento para que todo opere sin interrupciones.",
+    icon: "LifeBuoy",
   },
 ];

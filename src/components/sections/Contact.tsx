@@ -5,19 +5,19 @@ import { motion } from "framer-motion";
 import { SectionTitle } from "@/components/common/SectionTitle";
 import { Button } from "@/components/common/Button";
 import { Toast } from "@/components/common/Toast";
-import { ContactFormData } from "@/types";
 import { siteConfig } from "@/config/site";
+import { ContactFormData } from "@/types";
 import {
-  Send,
-  MessageSquare,
   Mail,
   Phone,
+  MessageSquare,
   MapPin,
+  Send,
   ShieldCheck,
-  CheckCircle2,
-  ExternalLink,
+  Building,
+  DollarSign,
 } from "lucide-react";
-import confetti from "canvas-confetti";
+import { cn } from "@/lib/utils";
 
 export function Contact() {
   const [formData, setFormData] = useState<ContactFormData>({
@@ -25,8 +25,10 @@ export function Contact() {
     company: "",
     email: "",
     phone: "",
-    serviceInterest: "web",
+    projectType: "web",
+    budget: "500-1500",
     message: "",
+    consent: true,
   });
 
   const [loading, setLoading] = useState(false);
@@ -42,44 +44,75 @@ export function Contact() {
     message: "",
   });
 
-  // Listen for service selection from Services section
   useEffect(() => {
-    const handleServiceSelect = (e: Event) => {
-      const customEvent = e as CustomEvent<{ serviceId: string }>;
-      if (customEvent.detail && customEvent.detail.serviceId) {
-        const id = customEvent.detail.serviceId;
-        const mapping: Record<string, ContactFormData["serviceInterest"]> = {
-          "desarrollo-web": "web",
-          automatizacion: "automation",
-          "inteligencia-artificial": "ai",
-          "software-a-medida": "software",
-        };
-        if (mapping[id]) {
-          setFormData((prev) => ({ ...prev, serviceInterest: mapping[id] }));
-        }
+    const handleSelectProjectType = (e: Event) => {
+      const customEvent = e as CustomEvent<{ projectType: string }>;
+      if (customEvent.detail && customEvent.detail.projectType) {
+        setFormData((prev) => ({
+          ...prev,
+          projectType: customEvent.detail.projectType as ContactFormData["projectType"],
+        }));
       }
     };
 
-    window.addEventListener(
-      "select-service",
-      handleServiceSelect as EventListener
-    );
+    window.addEventListener("select-project-type", handleSelectProjectType);
     return () =>
-      window.removeEventListener(
-        "select-service",
-        handleServiceSelect as EventListener
-      );
+      window.removeEventListener("select-project-type", handleSelectProjectType);
   }, []);
+
+  const handleChange = (
+    e: React.ChangeEvent<
+      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+    >
+  ) => {
+    const { name, value, type } = e.target;
+    if (type === "checkbox") {
+      const checked = (e.target as HTMLInputElement).checked;
+      setFormData((prev) => ({ ...prev, [name]: checked }));
+    } else {
+      setFormData((prev) => ({ ...prev, [name]: value }));
+    }
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (!formData.name || !formData.email || !formData.message) {
+    if (!formData.name.trim()) {
       setToast({
         show: true,
         type: "error",
-        title: "Campos requeridos",
-        message: "Por favor completa tu nombre, correo y mensaje.",
+        title: "Campo requerido",
+        message: "Por favor ingresa tu nombre completo.",
+      });
+      return;
+    }
+
+    if (!formData.email.trim() || !formData.email.includes("@")) {
+      setToast({
+        show: true,
+        type: "error",
+        title: "Correo inválido",
+        message: "Por favor ingresa una dirección de correo electrónico válida.",
+      });
+      return;
+    }
+
+    if (!formData.message.trim()) {
+      setToast({
+        show: true,
+        type: "error",
+        title: "Mensaje requerido",
+        message: "Por favor describe brevemente qué solución necesitas.",
+      });
+      return;
+    }
+
+    if (!formData.consent) {
+      setToast({
+        show: true,
+        type: "error",
+        title: "Consentimiento requerido",
+        message: "Debes autorizarnos para responder a tu consulta.",
       });
       return;
     }
@@ -87,142 +120,143 @@ export function Contact() {
     setLoading(true);
 
     try {
-      const response = await fetch("/api/contact", {
+      const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData),
       });
 
-      const data = await response.json();
+      const data = await res.json();
 
-      if (response.ok && data.success) {
-        // Save in local storage as a persistent record
-        try {
-          const stored = JSON.parse(
-            localStorage.getItem("orbitica_contact_submissions") || "[]"
-          );
-          stored.push({ ...formData, timestamp: new Date().toISOString() });
-          localStorage.setItem(
-            "orbitica_contact_submissions",
-            JSON.stringify(stored)
-          );
-        } catch {}
-
-        try {
-          confetti({
-            particleCount: 70,
-            spread: 60,
-            origin: { y: 0.8 },
-            colors: ["#0EA5FF", "#38BDF8", "#E5E6EA"],
-          });
-        } catch {}
-
+      if (res.ok && data.success) {
         setToast({
           show: true,
           type: "success",
-          title: "¡Mensaje recibido!",
+          title: "¡Solicitud enviada con éxito!",
           message:
-            "Nos pondremos en contacto contigo a la brevedad para analizar tu requerimiento.",
+            "Hemos recibido los detalles de tu proyecto. Te responderemos en menos de 24 horas hábiles.",
         });
-
-        // Reset form
         setFormData({
           name: "",
           company: "",
           email: "",
           phone: "",
-          serviceInterest: "web",
+          projectType: "web",
+          budget: "500-1500",
           message: "",
+          consent: true,
         });
       } else {
-        throw new Error(data.message || "Error al enviar mensaje");
+        throw new Error(data.message || "Error al enviar la solicitud.");
       }
-    } catch (err) {
+    } catch (err: unknown) {
+      const errorMessage =
+        err instanceof Error ? err.message : "Error inesperado de red.";
       setToast({
         show: true,
         type: "error",
-        title: "Error al enviar",
+        title: "No se pudo enviar",
         message:
-          "Ocurrió un inconveniente al enviar tu formulario. Puedes escribirnos directamente por WhatsApp.",
+          errorMessage ||
+          "Por favor intenta de nuevo o escríbenos directamente por WhatsApp.",
       });
     } finally {
       setLoading(false);
     }
   };
 
+  const projectTypeOptions = [
+    { value: "web", label: "Páginas Web & Catálogos" },
+    { value: "ecommerce", label: "Tiendas en Línea (E-commerce)" },
+    { value: "systems", label: "Sistemas Empresariales & Software" },
+    { value: "pos", label: "Sistemas POS & Facturación" },
+    { value: "loyalty", label: "Programas de Fidelización" },
+    { value: "automation", label: "Automatización & Mantenimiento" },
+    { value: "other", label: "Otro / Consulta General" },
+  ];
+
+  const budgetOptions = [
+    { value: "under-500", label: "Menos de $500 USD" },
+    { value: "500-1500", label: "$500 - $1,500 USD" },
+    { value: "1500-3000", label: "$1,500 - $3,000 USD" },
+    { value: "over-3000", label: "Más de $3,000 USD" },
+    { value: "to-define", label: "Por definir en la propuesta" },
+  ];
+
   return (
-    <section id="contacto" className="py-20 sm:py-28 relative">
+    <section
+      id="contacto"
+      className="py-20 sm:py-28 relative"
+      aria-labelledby="contact-title"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionTitle
-          tag="CONTACTO"
-          title="Construyamos algo."
-          subtitle="Cuéntanos qué necesita tu negocio y veremos cómo podemos convertirlo en una solución."
+          tag="COTIZACIÓN & CONTACTO"
+          title="Conversemos sobre tu proyecto."
+          subtitle="Completa el formulario con los requerimientos de tu empresa o comunícate directamente a través de nuestros canales oficiales."
           align="center"
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
-          {/* Left Column: Direct Channels & Information */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          {/* Direct Channels Column */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="lg:col-span-5 flex flex-col justify-between space-y-8"
+            className="lg:col-span-5 space-y-6"
           >
-            <div>
-              <h3 className="text-2xl font-bold text-[#E5E6EA] font-['Space_Grotesk']">
-                Iniciemos la conversación
-              </h3>
-              <p className="mt-3 text-sm text-[#CFCFD4] leading-relaxed">
-                Respondemos consultas en menos de 24 horas. Analizamos la
-                factibilidad técnica de tu proyecto sin compromiso.
-              </p>
+            <div className="p-6 sm:p-8 rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] space-y-6 shadow-sm">
+              <div>
+                <h3 className="text-xl font-bold text-[var(--text-primary)] font-['Space_Grotesk']">
+                  Canales Directos
+                </h3>
+                <p className="text-xs sm:text-sm text-[var(--text-secondary)] mt-1">
+                  Atención personalizada para cotizaciones y consultas técnicas.
+                </p>
+              </div>
 
-              {/* Direct WhatsApp Action */}
-              <div className="mt-8 p-6 rounded-2xl bg-gradient-to-br from-[#1A1B1F] to-[#121316] border border-[#CFCFD4]/15 shadow-xl">
-                <div className="flex items-center gap-3 mb-3">
-                  <div className="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+              {/* WhatsApp Quick Action Button */}
+              <a
+                href={siteConfig.contact.whatsapp.getUrl(
+                  "Hola Orbítica Studio, me interesa solicitar una cotización para un proyecto."
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center justify-between p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 hover:border-emerald-500/50 transition-all text-emerald-600 dark:text-emerald-400"
+              >
+                <div className="flex items-center gap-3.5">
+                  <div className="w-10 h-10 rounded-xl bg-emerald-500/20 flex items-center justify-center text-emerald-500">
                     <MessageSquare className="w-5 h-5" />
                   </div>
                   <div>
-                    <h4 className="text-base font-semibold text-[#E5E6EA]">
-                      Chat Directo por WhatsApp
-                    </h4>
-                    <p className="text-xs text-[#8E909A]">
-                      Respuesta rápida para consultas inmediatas
+                    <p className="text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
+                      WhatsApp Oficial
+                    </p>
+                    <p className="text-sm font-bold text-[var(--text-primary)]">
+                      {siteConfig.contact.phoneDisplay}
                     </p>
                   </div>
                 </div>
-                <p className="text-xs text-[#CFCFD4] mb-4 leading-relaxed">
-                  ¿Prefieres un canal directo? Escríbenos directamente y
-                  coordinamos una sesión informativa.
-                </p>
-                <a
-                  href={siteConfig.contact.whatsapp.getUrl()}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold tracking-wide transition-all shadow-[0_0_15px_rgba(16,185,129,0.3)]"
-                >
-                  <MessageSquare className="w-4 h-4" />
-                  <span>Escribir por WhatsApp</span>
-                  <ExternalLink className="w-3.5 h-3.5 ml-1" />
-                </a>
-              </div>
+                <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
+                  Chat directo →
+                </span>
+              </a>
 
-              {/* Direct Channels List */}
-              <div className="mt-6 space-y-3">
+              {/* Email, Phone & Location List */}
+              <div className="space-y-3">
                 <a
                   href={`mailto:${siteConfig.contact.email}`}
-                  className="flex items-center gap-3.5 p-4 rounded-xl bg-[#1A1B1F]/60 border border-[#CFCFD4]/10 hover:border-[#0EA5FF]/30 transition-all text-xs sm:text-sm text-[#CFCFD4] hover:text-white"
+                  className="flex items-center gap-3.5 p-4 rounded-2xl bg-[var(--bg-card-hover)] border border-[var(--border-subtle)] hover:border-[#0EA5FF]/40 transition-all text-xs sm:text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                 >
-                  <div className="w-8 h-8 rounded-lg bg-[#121316] flex items-center justify-center text-[#0EA5FF]">
+                  <div className="w-8 h-8 rounded-lg bg-[#0EA5FF]/10 text-[#0284C7] dark:text-[#0EA5FF] flex items-center justify-center">
                     <Mail className="w-4 h-4" />
                   </div>
                   <div>
-                    <p className="text-[11px] uppercase tracking-wider text-[#8E909A]">
+                    <p className="text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
                       Correo Electrónico
                     </p>
-                    <p className="font-medium text-[#E5E6EA]">
+                    <p className="font-medium text-[var(--text-primary)]">
                       {siteConfig.contact.email}
                     </p>
                   </div>
@@ -230,205 +264,250 @@ export function Contact() {
 
                 <a
                   href={`tel:${siteConfig.contact.phoneRaw}`}
-                  className="flex items-center gap-3.5 p-4 rounded-xl bg-[#1A1B1F]/60 border border-[#CFCFD4]/10 hover:border-[#0EA5FF]/30 transition-all text-xs sm:text-sm text-[#CFCFD4] hover:text-white"
+                  className="flex items-center gap-3.5 p-4 rounded-2xl bg-[var(--bg-card-hover)] border border-[var(--border-subtle)] hover:border-[#0EA5FF]/40 transition-all text-xs sm:text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                 >
-                  <div className="w-8 h-8 rounded-lg bg-[#121316] flex items-center justify-center text-[#0EA5FF]">
+                  <div className="w-8 h-8 rounded-lg bg-[#0EA5FF]/10 text-[#0284C7] dark:text-[#0EA5FF] flex items-center justify-center">
                     <Phone className="w-4 h-4" />
                   </div>
                   <div>
-                    <p className="text-[11px] uppercase tracking-wider text-[#8E909A]">
+                    <p className="text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
                       Teléfono / Llamadas
                     </p>
-                    <p className="font-medium text-[#E5E6EA]">
+                    <p className="font-medium text-[var(--text-primary)]">
                       {siteConfig.contact.phoneDisplay}
                     </p>
                   </div>
                 </a>
 
-                <div className="flex items-center gap-3.5 p-4 rounded-xl bg-[#1A1B1F]/60 border border-[#CFCFD4]/10 text-xs sm:text-sm text-[#CFCFD4]">
-                  <div className="w-8 h-8 rounded-lg bg-[#121316] flex items-center justify-center text-[#0EA5FF]">
+                <div className="flex items-center gap-3.5 p-4 rounded-2xl bg-[var(--bg-card-hover)] border border-[var(--border-subtle)] text-xs sm:text-sm text-[var(--text-secondary)]">
+                  <div className="w-8 h-8 rounded-lg bg-[#0EA5FF]/10 text-[#0284C7] dark:text-[#0EA5FF] flex items-center justify-center">
                     <MapPin className="w-4 h-4" />
                   </div>
                   <div>
-                    <p className="text-[11px] uppercase tracking-wider text-[#8E909A]">
+                    <p className="text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
                       Ubicación
                     </p>
-                    <p className="font-medium text-[#E5E6EA]">
+                    <p className="font-medium text-[var(--text-primary)]">
                       {siteConfig.contact.location}
                     </p>
                   </div>
                 </div>
               </div>
-            </div>
 
-            <div className="p-4 rounded-xl bg-[#121316]/80 border border-[#CFCFD4]/10 text-xs text-[#8E909A] flex items-center gap-2.5">
-              <ShieldCheck className="w-5 h-5 text-[#0EA5FF] shrink-0" />
-              <span>
-                Toda la información compartida está protegida bajo estricta
-                confidencialidad profesional.
-              </span>
+              <div className="p-4 rounded-2xl bg-[var(--bg-card-hover)] border border-[var(--border-subtle)] text-xs text-[var(--text-muted)] flex items-center gap-2.5">
+                <ShieldCheck className="w-5 h-5 text-[#0EA5FF] shrink-0" />
+                <span>
+                  Información protegida bajo estricta confidencialidad profesional.
+                </span>
+              </div>
             </div>
           </motion.div>
 
-          {/* Right Column: Contact Form */}
+          {/* Form Column */}
           <motion.div
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="lg:col-span-7 bg-[#1A1B1F] border border-[#CFCFD4]/15 rounded-3xl p-6 sm:p-10 shadow-2xl backdrop-blur-2xl"
+            className="lg:col-span-7"
           >
-            <form onSubmit={handleSubmit} className="space-y-5">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {/* Nombre */}
+            <div className="p-6 sm:p-8 rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] shadow-sm">
+              <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {/* Name */}
+                  <div>
+                    <label
+                      htmlFor="name"
+                      className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] mb-2"
+                    >
+                      Nombre Completo *
+                    </label>
+                    <input
+                      type="text"
+                      id="name"
+                      name="name"
+                      required
+                      value={formData.name}
+                      onChange={handleChange}
+                      placeholder="Ej. Carlos Mora"
+                      className="w-full px-4 py-3 rounded-xl bg-[var(--bg-card-hover)] border border-[var(--border-subtle)] text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:outline-none focus:border-[#0EA5FF] transition-colors"
+                    />
+                  </div>
+
+                  {/* Company */}
+                  <div>
+                    <label
+                      htmlFor="company"
+                      className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] mb-2"
+                    >
+                      Empresa / Negocio (Opcional)
+                    </label>
+                    <div className="relative">
+                      <input
+                        type="text"
+                        id="company"
+                        name="company"
+                        value={formData.company}
+                        onChange={handleChange}
+                        placeholder="Ej. Mi Tienda S.A."
+                        className="w-full px-4 py-3 rounded-xl bg-[var(--bg-card-hover)] border border-[var(--border-subtle)] text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:outline-none focus:border-[#0EA5FF] transition-colors"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {/* Email */}
+                  <div>
+                    <label
+                      htmlFor="email"
+                      className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] mb-2"
+                    >
+                      Correo Electrónico *
+                    </label>
+                    <input
+                      type="email"
+                      id="email"
+                      name="email"
+                      required
+                      value={formData.email}
+                      onChange={handleChange}
+                      placeholder="carlos@ejemplo.com"
+                      className="w-full px-4 py-3 rounded-xl bg-[var(--bg-card-hover)] border border-[var(--border-subtle)] text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:outline-none focus:border-[#0EA5FF] transition-colors"
+                    />
+                  </div>
+
+                  {/* Phone */}
+                  <div>
+                    <label
+                      htmlFor="phone"
+                      className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] mb-2"
+                    >
+                      Teléfono / WhatsApp (Opcional)
+                    </label>
+                    <input
+                      type="tel"
+                      id="phone"
+                      name="phone"
+                      value={formData.phone}
+                      onChange={handleChange}
+                      placeholder="+506 8888-8888"
+                      className="w-full px-4 py-3 rounded-xl bg-[var(--bg-card-hover)] border border-[var(--border-subtle)] text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:outline-none focus:border-[#0EA5FF] transition-colors"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {/* Project Type */}
+                  <div>
+                    <label
+                      htmlFor="projectType"
+                      className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] mb-2"
+                    >
+                      Tipo de Proyecto
+                    </label>
+                    <select
+                      id="projectType"
+                      name="projectType"
+                      value={formData.projectType}
+                      onChange={handleChange}
+                      className="w-full px-4 py-3 rounded-xl bg-[var(--bg-card-hover)] border border-[var(--border-subtle)] text-sm text-[var(--text-primary)] focus:outline-none focus:border-[#0EA5FF] transition-colors cursor-pointer"
+                    >
+                      {projectTypeOptions.map((opt) => (
+                        <option key={opt.value} value={opt.value} className="bg-[var(--bg-surface)] text-[var(--text-primary)]">
+                          {opt.label}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  {/* Budget */}
+                  <div>
+                    <label
+                      htmlFor="budget"
+                      className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] mb-2"
+                    >
+                      Presupuesto Estimado (Opcional)
+                    </label>
+                    <select
+                      id="budget"
+                      name="budget"
+                      value={formData.budget}
+                      onChange={handleChange}
+                      className="w-full px-4 py-3 rounded-xl bg-[var(--bg-card-hover)] border border-[var(--border-subtle)] text-sm text-[var(--text-primary)] focus:outline-none focus:border-[#0EA5FF] transition-colors cursor-pointer"
+                    >
+                      {budgetOptions.map((opt) => (
+                        <option key={opt.value} value={opt.value} className="bg-[var(--bg-surface)] text-[var(--text-primary)]">
+                          {opt.label}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                {/* Message */}
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#CFCFD4] mb-2">
-                    Nombre <span className="text-[#0EA5FF]">*</span>
+                  <label
+                    htmlFor="message"
+                    className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] mb-2"
+                  >
+                    Detalles del Proyecto *
                   </label>
-                  <input
-                    type="text"
+                  <textarea
+                    id="message"
+                    name="message"
                     required
-                    placeholder="Tu nombre y apellidos"
-                    value={formData.name}
-                    onChange={(e) =>
-                      setFormData({ ...formData, name: e.target.value })
-                    }
-                    className="w-full px-4 py-3 rounded-xl bg-[#121316] border border-[#CFCFD4]/15 text-[#E5E6EA] placeholder-[#8E909A]/60 focus:outline-none focus:border-[#0EA5FF] focus:ring-1 focus:ring-[#0EA5FF] text-sm transition-colors"
+                    rows={4}
+                    value={formData.message}
+                    onChange={handleChange}
+                    placeholder="Cuéntanos brevemente qué tipo de solución buscas, qué funciones necesitas o cuál es el objetivo de tu empresa..."
+                    className="w-full px-4 py-3 rounded-xl bg-[var(--bg-card-hover)] border border-[var(--border-subtle)] text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:outline-none focus:border-[#0EA5FF] transition-colors resize-y"
                   />
                 </div>
 
-                {/* Empresa */}
-                <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#CFCFD4] mb-2">
-                    Empresa / Negocio
-                  </label>
+                {/* Consent Checkbox */}
+                <div className="flex items-start gap-3 pt-1">
                   <input
-                    type="text"
-                    placeholder="Nombre de la empresa"
-                    value={formData.company}
-                    onChange={(e) =>
-                      setFormData({ ...formData, company: e.target.value })
-                    }
-                    className="w-full px-4 py-3 rounded-xl bg-[#121316] border border-[#CFCFD4]/15 text-[#E5E6EA] placeholder-[#8E909A]/60 focus:outline-none focus:border-[#0EA5FF] focus:ring-1 focus:ring-[#0EA5FF] text-sm transition-colors"
+                    type="checkbox"
+                    id="consent"
+                    name="consent"
+                    checked={formData.consent}
+                    onChange={handleChange}
+                    className="mt-1 h-4 w-4 rounded border-[var(--border-subtle)] text-[#0EA5FF] focus:ring-[#0EA5FF] cursor-pointer"
                   />
-                </div>
-
-                {/* Correo */}
-                <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#CFCFD4] mb-2">
-                    Correo Electrónico <span className="text-[#0EA5FF]">*</span>
+                  <label
+                    htmlFor="consent"
+                    className="text-xs text-[var(--text-secondary)] cursor-pointer select-none"
+                  >
+                    Autorizo a Orbítica Studio a ponerse en contacto conmigo para evaluar los requerimientos y presentarme una cotización.
                   </label>
-                  <input
-                    type="email"
-                    required
-                    placeholder="ejemplo@empresa.com"
-                    value={formData.email}
-                    onChange={(e) =>
-                      setFormData({ ...formData, email: e.target.value })
-                    }
-                    className="w-full px-4 py-3 rounded-xl bg-[#121316] border border-[#CFCFD4]/15 text-[#E5E6EA] placeholder-[#8E909A]/60 focus:outline-none focus:border-[#0EA5FF] focus:ring-1 focus:ring-[#0EA5FF] text-sm transition-colors"
-                  />
                 </div>
 
-                {/* Teléfono */}
-                <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#CFCFD4] mb-2">
-                    Teléfono
-                  </label>
-                  <input
-                    type="tel"
-                    placeholder="+506 0000-0000"
-                    value={formData.phone}
-                    onChange={(e) =>
-                      setFormData({ ...formData, phone: e.target.value })
-                    }
-                    className="w-full px-4 py-3 rounded-xl bg-[#121316] border border-[#CFCFD4]/15 text-[#E5E6EA] placeholder-[#8E909A]/60 focus:outline-none focus:border-[#0EA5FF] focus:ring-1 focus:ring-[#0EA5FF] text-sm transition-colors"
-                  />
+                {/* Submit Button */}
+                <div className="pt-2">
+                  <Button
+                    type="submit"
+                    variant="primary"
+                    size="lg"
+                    isLoading={loading}
+                    className="w-full justify-center shadow-[0_0_20px_rgba(14,165,255,0.3)]"
+                    rightIcon={<Send className="w-4 h-4" aria-hidden="true" />}
+                  >
+                    Enviar solicitud
+                  </Button>
                 </div>
-              </div>
-
-              {/* Servicio de Interés */}
-              <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-[#CFCFD4] mb-2.5">
-                  Servicio de Interés <span className="text-[#0EA5FF]">*</span>
-                </label>
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-                  {[
-                    { id: "web", label: "Página Web" },
-                    { id: "ecommerce", label: "E-commerce" },
-                    { id: "automation", label: "Automatización" },
-                    { id: "ai", label: "Inteligencia Artificial" },
-                    { id: "software", label: "Software a Medida" },
-                    { id: "other", label: "Otro Requerimiento" },
-                  ].map((service) => {
-                    const isSelected = formData.serviceInterest === service.id;
-                    return (
-                      <button
-                        key={service.id}
-                        type="button"
-                        onClick={() =>
-                          setFormData({
-                            ...formData,
-                            serviceInterest:
-                              service.id as ContactFormData["serviceInterest"],
-                          })
-                        }
-                        className={`px-3 py-2.5 rounded-xl text-xs font-semibold border transition-all text-center cursor-pointer ${
-                          isSelected
-                            ? "bg-[#0EA5FF]/15 border-[#0EA5FF] text-white shadow-[0_0_12px_rgba(14,165,255,0.25)]"
-                            : "bg-[#121316] border-[#CFCFD4]/15 text-[#CFCFD4] hover:border-[#CFCFD4]/40"
-                        }`}
-                      >
-                        {service.label}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Mensaje */}
-              <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-[#CFCFD4] mb-2">
-                  Cuéntanos sobre tu proyecto o necesidad{" "}
-                  <span className="text-[#0EA5FF]">*</span>
-                </label>
-                <textarea
-                  required
-                  rows={4}
-                  placeholder="Describe brevemente los objetivos, procesos actuales o retos de tu empresa..."
-                  value={formData.message}
-                  onChange={(e) =>
-                    setFormData({ ...formData, message: e.target.value })
-                  }
-                  className="w-full px-4 py-3 rounded-xl bg-[#121316] border border-[#CFCFD4]/15 text-[#E5E6EA] placeholder-[#8E909A]/60 focus:outline-none focus:border-[#0EA5FF] focus:ring-1 focus:ring-[#0EA5FF] text-sm transition-colors resize-none"
-                />
-              </div>
-
-              {/* Submit */}
-              <div className="pt-2">
-                <Button
-                  type="submit"
-                  variant="primary"
-                  size="lg"
-                  className="w-full justify-center shadow-[0_0_25px_rgba(14,165,255,0.4)]"
-                  isLoading={loading}
-                  rightIcon={<Send className="w-4 h-4" />}
-                >
-                  Enviar solicitud
-                </Button>
-              </div>
-            </form>
+              </form>
+            </div>
           </motion.div>
         </div>
       </div>
 
-      {/* Toast Feedback */}
       <Toast
         show={toast.show}
         type={toast.type}
         title={toast.title}
         message={toast.message}
-        onClose={() => setToast({ ...toast, show: false })}
+        onClose={() => setToast((prev) => ({ ...prev, show: false }))}
       />
     </section>
   );
