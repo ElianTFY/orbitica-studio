@@ -72,6 +72,9 @@ export const metadata: Metadata = {
       "Orbítica Studio desarrolla páginas web, automatizaciones, inteligencia artificial y software para negocios en Costa Rica.",
     images: [siteConfig.ogImage],
   },
+  alternates: {
+    canonical: "https://orbiticastudio.com",
+  },
   icons: {
     icon: "/icon.svg",
     shortcut: "/icon.svg",
@@ -86,29 +89,71 @@ export default function RootLayout({
 }>) {
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "Orbítica Studio",
-    url: siteConfig.url,
-    logo: `${siteConfig.url}/icon.svg`,
-    description: siteConfig.extendedDescription,
-    foundingDate: "2026",
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "San José",
-      addressCountry: "CR",
-    },
-    sameAs: [
-      siteConfig.links.instagram,
-      siteConfig.links.linkedin,
-      siteConfig.links.github,
-    ],
-    knowsAbout: [
-      "Web Development",
-      "Process Automation",
-      "Artificial Intelligence",
-      "Custom Software Development",
-      "POS Systems",
-      "Customer Loyalty Platforms",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": `${siteConfig.url}/#organization`,
+        name: "Orbítica Studio",
+        url: siteConfig.url,
+        logo: {
+          "@type": "ImageObject",
+          url: `${siteConfig.url}/icon.svg`,
+          width: 512,
+          height: 512,
+        },
+        description: siteConfig.extendedDescription,
+        foundingDate: "2026",
+        email: siteConfig.contact.email,
+        telephone: siteConfig.contact.phoneDisplay,
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "San José",
+          addressRegion: "San José",
+          addressCountry: "CR",
+        },
+        sameAs: [
+          siteConfig.links.instagram,
+          siteConfig.links.linkedin,
+          siteConfig.links.github,
+        ],
+        knowsAbout: [
+          "Web Development",
+          "Process Automation",
+          "Artificial Intelligence",
+          "Custom Software Development",
+          "POS Systems",
+          "Customer Loyalty Platforms",
+        ],
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${siteConfig.url}/#website`,
+        url: siteConfig.url,
+        name: "Orbítica Studio",
+        description: siteConfig.description,
+        publisher: {
+          "@id": `${siteConfig.url}/#organization`,
+        },
+        inLanguage: "es-CR",
+      },
+      {
+        "@type": "ProfessionalService",
+        "@id": `${siteConfig.url}/#service`,
+        name: "Orbítica Studio",
+        url: siteConfig.url,
+        image: `${siteConfig.url}/icon.svg`,
+        telephone: "+50684980235",
+        priceRange: "$$",
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "San José",
+          addressCountry: "CR",
+        },
+        areaServed: {
+          "@type": "Country",
+          name: "Costa Rica",
+        },
+      },
     ],
   };
 
